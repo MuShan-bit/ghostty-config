@@ -18,7 +18,7 @@
 curl -fsSL https://raw.githubusercontent.com/MuShan-bit/ghostty-config/main/install.sh | bash
 ```
 
-> 仓库是私有的，匿名访问 raw 链接会 404。此时用已登录的 `gh`：
+> 仓库目前是私有的，匿名访问 raw 链接会 404（把仓库改成 public 后上面这行即可公开使用）。私有状态下用已登录的 `gh`：
 >
 > ```bash
 > gh api repos/MuShan-bit/ghostty-config/contents/install.sh -H "Accept: application/vnd.github.raw" | bash
@@ -33,6 +33,8 @@ git clone git@github.com:MuShan-bit/ghostty-config.git
 mkdir -p ~/.config/ghostty
 cp ghostty-config/config ~/.config/ghostty/config
 ```
+
+或直接在仓库目录里执行 `./install.sh`，效果相同（会备份旧配置并尝试热重载）。
 
 Ghostty 内按 `Cmd + Shift + ,` 重载配置。
 
