@@ -1,0 +1,44 @@
+# Ghostty 配置
+
+# ---------- 字体 ----------
+font-family = "Maple Mono NF CN"
+font-size = 18
+
+# ---------- 主题与背景 ----------
+theme = "datum (dark)"
+# 显式颜色优先于主题：不管换哪个主题，背景都保持纯黑
+background = #000000
+# 只留一点透光感。再往下调，壁纸的亮部会透过终端背景，正文就像蒙了一层雾
+background-opacity = 0.60
+# 模糊用来柔化透进来的壁纸细节，强度不必大；关掉（false）会看到壁纸轮廓
+background-blur = 20
+
+# ---------- 窗口 ----------
+window-padding-x = 10
+window-padding-y = 8
+window-padding-balance = true
+window-save-state = always
+window-inherit-working-directory = true
+window-inherit-font-size = true
+
+# ---------- macOS 标题栏 ----------
+# macOS 26 起 native/transparent 会把标题左对齐到红绿灯旁；tabs 是 Ghostty
+# 自绘标题栏，能把标题重新居中。该选项只对新窗口生效。
+macos-titlebar-style = tabs
+macos-window-shadow = true
+# 让 Option 键发送 ESC，vim / tmux 里更顺手
+# macos-option-as-alt = true
+
+# ---------- 交互 ----------
+cursor-style = block
+cursor-style-blink = true
+mouse-hide-while-typing = true
+copy-on-select = clipboard
+confirm-close-surface = false
+
+scrollback-limit = 10000
+
+# ---------- Shell 集成 ----------
+# title 特性让窗口标题跟随当前目录；一旦设置 title = xxx 就会固定标题
+shell-integration = detect
+shell-integration-features = cursor,no-sudo,title,no-ssh-env,no-ssh-terminfo,path
