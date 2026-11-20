@@ -41,4 +41,10 @@ scrollback-limit = 10000
 # ---------- Shell 集成 ----------
 # title 特性让窗口标题跟随当前目录；一旦设置 title = xxx 就会固定标题
 shell-integration = detect
-shell-integration-features = cursor,no-sudo,title,no-ssh-env,no-ssh-terminfo,path
+# ssh-env 会让 Ghostty 用 `ghostty +ssh` 包一层 ssh，把发给远端的 TERM
+# 换成 xterm-256color。默认的 no-ssh-env 是把 TERM=xterm-ghostty 原样带过去，
+# 而服务器 / NAS 的 terminfo 里基本都没有这个类型：远端的行编辑器（zle、
+# readline）拿不到光标移动能力，重绘只能往后追加，打字就会出现 llsls 这种重复。
+# 想用完整的 xterm-ghostty（含 Ghostty 扩展能力），把 no-ssh-terminfo 换成
+# ssh-terminfo：首次连接会自动给远端装 terminfo，装不上则回退 xterm-256color。
+shell-integration-features = cursor,no-sudo,title,ssh-env,no-ssh-terminfo,path
